@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Test - مدرب السرعة</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1 id="ui-title">مدرب سرعة الكتابة</h1>
+                <div class="lang-selector">
+                    <select id="language-select" onchange="changeLanguage(this.value)">
+                        <option value="ar" selected>العربية 🇸🇦</option>
+                        <option value="en">English 🇺🇸</option>
+                        <option value="fr">Français 🇫🇷</option>
+                        <option value="es">Español 🇪🇸</option>
+                    </select>
+                    <button id="sound-toggle" onclick="toggleSound()" class="icon-btn" title="تفعيل/تعطيل النطق">
+                        🔊
+                    </button>
+                    <button id="music-toggle" onclick="toggleMusic()" class="icon-btn" title="تفعيل/تعطيل الموسيقى">
+                        🎵
+                    </button>
+                </div>
+            </div>
+            <p id="ui-subtitle">اكتب الكلمات قبل أن تصل إلى القاع!</p>
+        </header>
+
+        <audio id="bg-music" loop>
+        <source src="bg-music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+        <div id="game-info" class="game-info">
+            <div class="stat-box">
+                <span class="label" id="ui-level">المستوى</span>
+                <span id="level" class="value">1</span>
+            </div>
+            <div class="stat-box">
+                <span class="label" id="ui-score">النقاط</span>
+                <span id="score" class="value">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="label" id="ui-time">الوقت</span>
+                <span id="time" class="value">∞</span>
+            </div>
+        </div>
+
+        <div id="game-area" class="game-area">
+            <!-- Words will appear here -->
+            <div id="start-screen" class="overlay">
+                <h2 id="ui-ready">هل أنت مستعد؟</h2>
+                
+                <div class="mode-selection">
+                    <h3 id="ui-mode-title" style="margin-bottom: 10px; font-size: 1.2rem; color: #ccc;">Select Mode</h3>
+                    <div class="mode-btns">
+                        <button onclick="updateGameMode('words')" id="mode-words-btn" class="mode-btn active">
+                            <span id="ui-mode-words">Words Challenge</span>
+                        </button>
+                        <button onclick="updateGameMode('letters')" id="mode-letters-btn" class="mode-btn">
+                            <span id="ui-mode-letters">Letters Challenge</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="ui-choose-diff">اختر مستوى الصعوبة للبدء</p>
+                <div class="difficulty-buttons">
+                    <button onclick="startGame('easy')" class="btn easy" id="ui-easy">سهل</button>
+                    <button onclick="startGame('medium')" class="btn medium" id="ui-medium">متوسط</button>
+                    <button onclick="startGame('hard')" class="btn hard" id="ui-hard">صعب</button>
+                </div>
+            </div>
+            
+            <div id="game-over-screen" class="overlay hidden">
+                <h2 id="ui-gameover">انتهت اللعبة!</h2>
+                <p><span id="ui-finalscore">نقاطك النهائية:</span> <span id="final-score">0</span></p>
+                <button onclick="resetGame()" class="btn" id="ui-retry">حاول مرة أخرى</button>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="word-input" placeholder="اكتب الكلمة هنا..." autocomplete="off" autofocus>
+            <div id="message"></div>
+        </div>
+    </div>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>
